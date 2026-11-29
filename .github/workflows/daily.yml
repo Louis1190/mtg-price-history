@@ -160,6 +160,21 @@ jobs:
           node scripts/set-sizes.mjs --out work/sets --work work/tmp --report work/sets-report.json
           cp work/sets/sets.json site/sets.json
 
+      # The price summary (scripts/lib/summary.mjs says what it is): what the plugin reads for the 7-day change of every list and deck. The day's
+      # files are checked against the state, then put in the `summary` release (their download has no bandwidth limit of its own, unlike the
+      # site's), and only then is site/summary.json written: the pointer, which also carries the settings of summary-settings.json that every
+      # installed plugin obeys (where the files are, how often to fetch them, or not at all). A step of its own whose failure is tolerated: without
+      # the pointer a plugin carries on with the files it has, and shows nothing once they are old. The day's prices are never held back.
+      - name: Price summary
+        id: summary
+        if: steps.publish.outputs.go == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/summary.mjs make --from ${{ steps.publish.outputs.dir }} --out work/summary --settings summary-settings.json --repo ${{ github.repository }} --site https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }} --report work/summary-report.json
+          cp -r work/summary/site/. site/
+
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
         if: steps.publish.outputs.go == 'true'
 
@@ -214,12 +229,24 @@ jobs:
             exit 1
           fi
 
+      # After the deployment, so that nothing the live pointer names is ever deleted: how many times each file of the summary release was downloaded
+      # is noted (GitHub counts it: the one measure of how many devices read the summary), then the files no longer needed are deleted.
+      - name: Tidy the price summary
+        id: tidy
+        if: steps.summary.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/summary.mjs tidy --pointer work/summary/site/summary.json --repo ${{ github.repository }} --report work/tidy-report.json
+
       # One small commit a day: a public repository's scheduled workflows are switched off after 60 days without activity.
       - name: Record the day
         env:
           MOVERS_OUTCOME: ${{ steps.movers.outcome }}
           MP_OUTCOME: ${{ steps.mp.outcome }}
           SETS_OUTCOME: ${{ steps.sets.outcome }}
+          SUMMARY_OUTCOME: ${{ steps.summary.outcome }}
+          TIDY_OUTCOME: ${{ steps.tidy.outcome }}
         run: |
           node -e '
             const fs = require("fs");
@@ -255,6 +282,23 @@ jobs:
               s.lastSetSizes = { asOf: m.asOf, sets: m.sets, checksum: m.checksum };
             } else if (process.env.SETS_OUTCOME === "failure") {
               s.lastSetSizes = { ...(s.lastSetSizes ?? {}), failedAt: new Date().toISOString() };
+            }
+            // The price summary: what the step wrote, or that it failed (the pointer is then missing from the site, see the step).
+            if (process.env.SUMMARY_OUTCOME === "success") {
+              const m = JSON.parse(fs.readFileSync("work/summary-report.json", "utf8"));
+              s.lastSummary = m.off ? { off: true } : { asOf: m.asOf, where: m.where, everyDays: m.everyDays, cardList: m.cardList, extraCards: m.extraCards, currencies: m.currencies };
+            } else if (process.env.SUMMARY_OUTCOME === "failure") {
+              s.lastSummary = { ...(s.lastSummary ?? {}), failedAt: new Date().toISOString() };
+            }
+            // Downloads per file of the summary release, as last counted. A day file is downloaded about once by each device that showed the 7-day figures while it was current.
+            if (process.env.TIDY_OUTCOME === "success") {
+              const t = JSON.parse(fs.readFileSync("work/tidy-report.json", "utf8"));
+              const newest = (kept, entries, n) => Object.fromEntries(Object.entries({ ...kept, ...Object.fromEntries(entries) }).slice(-n));
+              const counted = Object.entries(t.downloads);
+              const dayOfName = (name) => name.slice(4, 14);
+              const days = counted.filter(([name]) => !name.startsWith("cards-")).sort(([a], [b]) => (dayOfName(a) < dayOfName(b) ? -1 : 1));
+              s.summaryDownloads = newest(s.summaryDownloads ?? {}, days, 60);
+              s.cardListDownloads = newest(s.cardListDownloads ?? {}, counted.filter(([name]) => name.startsWith("cards-")), 6);
             }
             fs.writeFileSync("status.json", JSON.stringify(s, null, 1) + "\n");
           '

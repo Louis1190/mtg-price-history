@@ -24,6 +24,7 @@ movers/<period>-<view>.json   the market movers: the 20 biggest rises and falls 
 sets.json            { "v": 1, "asOf": "2026-11-25", "sets": { "<set code>": [baseSetSize, totalSetSize, "<type>"], ... } }: MTGJSON's size of every
                      paper set (about 800, 20 KB, 5 KB compressed). The base size is only meaningful for core, expansion, masters and
                      draft_innovation sets: MTGJSON's is often wrong for the others.
+summary.json         the pointer to the price summary (below): { "v": 1, "asOf", "where", "everyDays", "off", "cards", "usd", "eur" }
 status.json          what the last run did (also keeps this repository's scheduled job alive)
 ```
 
@@ -70,6 +71,23 @@ tablet, where it shows the price as the lowest across all conditions (that is wh
 it for nothing. A series whose current price is above ten times TCGplayer's for the same printing and finish, and at least $5, is left out (MTGJSON's Mana Pool prices include
 impossible values); when TCGplayer has no price that day nothing can be judged and the series is kept. The script reads what it wrote back and refuses (the files are then not published)
 unless every series is exactly the state's and none is one the guard keeps out. This step's failure is tolerated: without the files a phone shows "—" for Mana Pool and nothing else changes.
+
+## The price summary (release `summary`)
+
+What the plugin reads to show how much the cards of a list or deck moved over 7 days, without one file per card. Two kinds of gzip file, assets of the
+`summary` release (the layout is described at the top of `scripts/lib/summary.mjs`):
+
+- `cards-<tag>.bin.gz`, the card list: the first 8 bytes of each Scryfall id, ascending (about 0.8 MB). Kept from day to day, made anew only when more
+  than 3,000 cards have appeared since.
+- `usd-<asOf>-<tag>.bin.gz` (TCGplayer) and `eur-<asOf>-<tag>.bin.gz` (Cardmarket), about 0.33 MB each: for each card of the list, the price now and 7
+  days before, per finish, without the identifiers.
+
+`<tag>` comes from the content, so a name never gets another content. `summary.json`, on the site, names the current files and is written only once they
+are uploaded and checked against the state. It also carries the settings of `summary-settings.json`, which every installed plugin obeys without an
+update: `where` (`"release"`, or `"pages"` to serve the files from the site), `everyDays` (1 to 14: how often a device fetches a new day) and `off`
+(nothing is fetched or shown). Edit that file and run the workflow with `republish`. After each deployment the job notes in `status.json` how many times
+each file has been downloaded (`summaryDownloads`, counted by GitHub) and deletes the old ones. This step's failure is tolerated: without a pointer the
+plugin carries on with the files it has, and shows nothing once they are old.
 
 ## The market movers
 
