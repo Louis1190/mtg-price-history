@@ -584,5 +584,40 @@
   "asOf": "2026-11-27",
   "sets": 813,
   "checksum": "verified"
+ },
+ "lastSummary": {
+  "asOf": "2026-11-27",
+  "where": "release",
+  "everyDays": 1,
+  "cardList": {
+   "name": "cards-93ae3096.bin.gz",
+   "cards": 105260,
+   "bytes": 810935,
+   "reused": false
+  },
+  "extraCards": 0,
+  "currencies": {
+   "usd": {
+    "ok": true,
+    "name": "usd-2026-11-27-06d3d40e.bin.gz",
+    "cards": 101156,
+    "bytes": 333501,
+    "sharedKeys": 0
+   },
+   "eur": {
+    "ok": true,
+    "name": "eur-2026-11-27-7b4b02d4.bin.gz",
+    "cards": 101922,
+    "bytes": 328817,
+    "sharedKeys": 0
+   }
+  }
+ },
+ "summaryDownloads": {
+  "eur-2026-11-27-7b4b02d4.bin.gz": 0,
+  "usd-2026-11-27-06d3d40e.bin.gz": 0
+ },
+ "cardListDownloads": {
+  "cards-93ae3096.bin.gz": 0
  }
 }
