@@ -1,131 +1,127 @@
 {
- "asOf": "2026-11-30",
- "mtgjson": "5.3.0+20261130",
- "checkedOn": "2026-12-01",
- "cards": 112778,
- "series": 630065,
- "liveRatio": 0.9665,
+ "asOf": "2026-12-01",
+ "mtgjson": "5.3.0+20261201",
+ "checkedOn": "2026-12-02",
+ "cards": 112801,
+ "series": 630127,
+ "liveRatio": 0.9649,
  "lastResync": {
-  "ranAt": "2026-11-24T22:25:04.381Z",
+  "ranAt": "2026-12-02T05:48:09.528Z",
   "ran": true,
   "source": "AllPrices.json.xz",
-  "freshAsOf": "2026-11-24",
-  "prevSeries": 629741,
-  "freshSeries": 628947,
-  "unchangedSeries": 627906,
-  "changedSeries": 1785,
-  "createdSeries": 0,
+  "freshAsOf": "2026-12-01",
+  "prevSeries": 630127,
+  "freshSeries": 618141,
+  "unchangedSeries": 17948,
+  "changedSeries": 612129,
+  "createdSeries": 11,
   "droppedSeries": 50,
-  "added": 0,
-  "changed": 58521,
+  "added": 1167821,
+  "changed": 53825,
   "removed": 50,
-  "keptOlderPoints": 24453115,
-  "touchedRatio": 0.00291,
+  "keptOlderPoints": 27737272,
+  "touchedRatio": 0.97153,
   "byVendor": {
-   "mp": {
-    "series": 1647,
-    "added": 0,
-    "changed": 54920,
-    "removed": 0
-   },
    "ck": {
-    "series": 138,
-    "added": 0,
-    "changed": 3601,
+    "series": 150202,
+    "added": 285445,
+    "changed": 3508,
     "removed": 0
    },
    "cm": {
-    "series": 50,
-    "added": 0,
+    "series": 151670,
+    "added": 289098,
     "changed": 0,
     "removed": 50
+   },
+   "mp": {
+    "series": 156644,
+    "added": 299075,
+    "changed": 50317,
+    "removed": 0
+   },
+   "tcg": {
+    "series": 153674,
+    "added": 294203,
+    "changed": 0,
+    "removed": 0
    }
   },
   "examples": [
    {
-    "sid": "000d9280-a79a-4f9f-822c-7aaecbff3337",
-    "key": "mp.n",
-    "added": 0,
-    "changed": 30,
+    "sid": "0000419b-0bba-4488-8f7a-6194544ce91e",
+    "key": "ck.f",
+    "added": 2,
+    "changed": 0,
     "removed": 0
    },
    {
-    "sid": "001cc57e-f3fc-4790-a9e5-171b2e3e8739",
+    "sid": "0000419b-0bba-4488-8f7a-6194544ce91e",
+    "key": "ck.n",
+    "added": 2,
+    "changed": 0,
+    "removed": 0
+   },
+   {
+    "sid": "0000419b-0bba-4488-8f7a-6194544ce91e",
+    "key": "cm.f",
+    "added": 2,
+    "changed": 0,
+    "removed": 0
+   },
+   {
+    "sid": "0000419b-0bba-4488-8f7a-6194544ce91e",
+    "key": "cm.n",
+    "added": 2,
+    "changed": 0,
+    "removed": 0
+   },
+   {
+    "sid": "0000419b-0bba-4488-8f7a-6194544ce91e",
     "key": "mp.f",
-    "added": 0,
-    "changed": 53,
+    "added": 2,
+    "changed": 0,
     "removed": 0
    },
    {
-    "sid": "001cc57e-f3fc-4790-a9e5-171b2e3e8739",
+    "sid": "0000419b-0bba-4488-8f7a-6194544ce91e",
     "key": "mp.n",
-    "added": 0,
-    "changed": 34,
+    "added": 2,
+    "changed": 0,
     "removed": 0
    },
    {
-    "sid": "004f2ea4-0477-49b2-ad06-5aac7991103d",
-    "key": "mp.f",
-    "added": 0,
-    "changed": 46,
+    "sid": "0000419b-0bba-4488-8f7a-6194544ce91e",
+    "key": "tcg.f",
+    "added": 2,
+    "changed": 0,
     "removed": 0
    },
    {
-    "sid": "004f2ea4-0477-49b2-ad06-5aac7991103d",
-    "key": "mp.n",
-    "added": 0,
-    "changed": 33,
-    "removed": 0
-   },
-   {
-    "sid": "006f53ab-e200-4242-9e8f-494f8d574826",
-    "key": "mp.n",
-    "added": 0,
-    "changed": 23,
-    "removed": 0
-   },
-   {
-    "sid": "007c828b-5854-41ac-9c18-f9d41c69ed33",
-    "key": "mp.n",
-    "added": 0,
-    "changed": 32,
-    "removed": 0
-   },
-   {
-    "sid": "01439983-8394-4a0c-9e9e-92a3f1927fe3",
-    "key": "mp.f",
-    "added": 0,
-    "changed": 33,
+    "sid": "0000419b-0bba-4488-8f7a-6194544ce91e",
+    "key": "tcg.n",
+    "added": 2,
+    "changed": 0,
     "removed": 0
    }
-  ]
+  ],
+  "refused": "612190 of 630127 series would change (more than 5 %)"
  },
  "lastNewBuild": {
-  "asOf": "2026-11-30",
-  "metaLastModified": "Mon, 30 Nov 2026 06:16:42 GMT",
-  "runAt": "2026-11-30T21:26:01.105Z"
+  "asOf": "2026-12-01",
+  "metaLastModified": "Tue, 01 Dec 2026 06:16:29 GMT",
+  "runAt": "2026-12-02T05:48:09.528Z"
  },
  "lastMovers": {
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-01",
   "rows": 480,
   "lastNewDays": {
-   "cm": "2026-11-29",
-   "tcg": "2026-11-30",
-   "ck": "2026-11-30"
+   "cm": "2026-12-01",
+   "tcg": "2026-12-01",
+   "ck": "2026-12-01"
   }
  },
  "anomalyHistory": [
-  {
-   "asOf": "2026-10-30",
-   "jumps": 1,
-   "drops": 11,
-   "byVendor": {
-    "mp": {
-     "jumps": 1,
-     "drops": 11
-    }
-   }
-  },
   {
    "asOf": "2026-10-31",
    "jumps": 5,
@@ -572,21 +568,40 @@
      "drops": 3
     }
    }
+  },
+  {
+   "asOf": "2026-12-01",
+   "jumps": 4,
+   "drops": 4,
+   "byVendor": {
+    "ck": {
+     "jumps": 0,
+     "drops": 1
+    },
+    "mp": {
+     "jumps": 2,
+     "drops": 3
+    },
+    "tcg": {
+     "jumps": 2,
+     "drops": 0
+    }
+   }
   }
  ],
  "lastMobileMp": {
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-01",
   "files": 4096,
-  "series": 157996,
-  "hiddenSeries": 50
+  "series": 158036,
+  "hiddenSeries": 49
  },
  "lastSetSizes": {
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-01",
   "sets": 814,
   "checksum": "verified"
  },
  "lastSummary": {
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-01",
   "where": "release",
   "everyDays": 1,
   "cardList": {
@@ -595,20 +610,20 @@
    "bytes": 810935,
    "reused": true
   },
-  "extraCards": 56,
+  "extraCards": 71,
   "currencies": {
    "usd": {
     "ok": true,
-    "name": "usd-2026-11-30-3c9c5c5a.bin.gz",
-    "cards": 101216,
-    "bytes": 342918,
+    "name": "usd-2026-12-01-d2ff46c3.bin.gz",
+    "cards": 101223,
+    "bytes": 344813,
     "sharedKeys": 0
    },
    "eur": {
     "ok": true,
-    "name": "eur-2026-11-30-01ac4caa.bin.gz",
-    "cards": 102392,
-    "bytes": 328813,
+    "name": "eur-2026-12-01-6572e0df.bin.gz",
+    "cards": 102398,
+    "bytes": 333120,
     "sharedKeys": 0
    }
   }
@@ -619,9 +634,11 @@
   "eur-2026-11-29-24cdb0d3.bin.gz": 0,
   "usd-2026-11-29-85adcec3.bin.gz": 3,
   "eur-2026-11-30-01ac4caa.bin.gz": 0,
-  "usd-2026-11-30-3c9c5c5a.bin.gz": 0
+  "usd-2026-11-30-3c9c5c5a.bin.gz": 4,
+  "eur-2026-12-01-6572e0df.bin.gz": 0,
+  "usd-2026-12-01-d2ff46c3.bin.gz": 0
  },
  "cardListDownloads": {
-  "cards-93ae3096.bin.gz": 7
+  "cards-93ae3096.bin.gz": 8
  }
 }
