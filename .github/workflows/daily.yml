@@ -29,6 +29,10 @@ on:
         description: "Publish the current set and the static files (site.json...) again, even if MTGJSON has nothing newer"
         type: boolean
         default: false
+      testalert:
+        description: "Fail the `alert` job on purpose, to check that GitHub's notice about a failed run arrives. Nothing else differs"
+        type: boolean
+        default: false
 
 # The actions below are pinned to a commit (a moved or hijacked tag cannot change what runs with write access to this repository), each with the
 # version it is, and the five were brought to their latest major on 2026-10-15 (the old majors ran on Node 20, which GitHub is retiring: every run
@@ -47,6 +51,8 @@ jobs:
   daily:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    outputs:
+      alert: ${{ steps.record.outputs.alert }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
@@ -241,6 +247,7 @@ jobs:
 
       # One small commit a day: a public repository's scheduled workflows are switched off after 60 days without activity.
       - name: Record the day
+        id: record
         env:
           MOVERS_OUTCOME: ${{ steps.movers.outcome }}
           MP_OUTCOME: ${{ steps.mp.outcome }}
@@ -302,6 +309,9 @@ jobs:
             }
             fs.writeFileSync("status.json", JSON.stringify(s, null, 1) + "\n");
           '
+          # What the owner should be told although the run ends well (scripts/lib/alerts.mjs): kept in status.json, told by the job `alert` below. A check that
+          # breaks is told too, and never holds back the commit.
+          node scripts/alert.mjs --report work/report.json --status status.json || echo "alert=the check that looks for problems failed" >> "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add status.json
@@ -314,3 +324,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/backup.mjs --dir ${{ steps.publish.outputs.dir }} --work work/tmp
+
+  # Fails on purpose when a run that ended well has something to tell: GitHub then sends its notice about a failed run. A job of its own, so that nothing of the
+  # day is held back and the deployment stays recorded as the success it was. A run that fails by itself already sends that notice.
+  alert:
+    needs: daily
+    if: needs.daily.outputs.alert != '' || inputs.testalert
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - name: Something needs a look
+        env:
+          ALERT: ${{ needs.daily.outputs.alert }}
+        run: |
+          echo "::error title=Price history::${ALERT:-This is a test of the alert, nothing is wrong.}"
+          exit 1
