@@ -1,10 +1,10 @@
 {
- "asOf": "2026-12-24",
- "mtgjson": "5.3.0+20261224",
- "checkedOn": "2026-12-24",
- "cards": 112866,
- "series": 631944,
- "liveRatio": 0.965,
+ "asOf": "2026-12-25",
+ "mtgjson": "5.3.0+20261225",
+ "checkedOn": "2026-12-25",
+ "cards": 112868,
+ "series": 631999,
+ "liveRatio": 0.9662,
  "lastResync": {
   "ranAt": "2026-12-22T15:53:04.708Z",
   "ran": true,
@@ -108,39 +108,20 @@
   "refused": "612179 of 631426 series would change (more than 5 %)"
  },
  "lastNewBuild": {
-  "asOf": "2026-12-24",
-  "metaLastModified": "Thu, 24 Dec 2026 06:15:13 GMT",
-  "runAt": "2026-12-24T15:42:43.272Z"
+  "asOf": "2026-12-25",
+  "metaLastModified": "Fri, 25 Dec 2026 06:17:41 GMT",
+  "runAt": "2026-12-25T15:44:06.852Z"
  },
  "lastMovers": {
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-25",
   "rows": 480,
   "lastNewDays": {
-   "cm": "2026-12-24",
-   "tcg": "2026-12-24",
-   "ck": "2026-12-23"
+   "cm": "2026-12-25",
+   "tcg": "2026-12-25",
+   "ck": "2026-12-25"
   }
  },
  "anomalyHistory": [
-  {
-   "asOf": "2026-11-23",
-   "jumps": 1,
-   "drops": 2,
-   "byVendor": {
-    "tcg": {
-     "jumps": 0,
-     "drops": 1
-    },
-    "mp": {
-     "jumps": 0,
-     "drops": 1
-    },
-    "cm": {
-     "jumps": 1,
-     "drops": 0
-    }
-   }
-  },
   {
    "asOf": "2026-11-24",
    "jumps": 2,
@@ -559,21 +540,40 @@
      "drops": 3
     }
    }
+  },
+  {
+   "asOf": "2026-12-25",
+   "jumps": 6,
+   "drops": 3,
+   "byVendor": {
+    "ck": {
+     "jumps": 1,
+     "drops": 0
+    },
+    "mp": {
+     "jumps": 3,
+     "drops": 3
+    },
+    "tcg": {
+     "jumps": 2,
+     "drops": 0
+    }
+   }
   }
  ],
  "lastMobileMp": {
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-25",
   "files": 4096,
-  "series": 158236,
-  "hiddenSeries": 50
+  "series": 158234,
+  "hiddenSeries": 53
  },
  "lastSetSizes": {
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-25",
   "sets": 814,
   "checksum": "verified"
  },
  "lastSummary": {
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-25",
   "where": "release",
   "everyDays": 1,
   "cardList": {
@@ -582,20 +582,20 @@
    "bytes": 810935,
    "reused": true
   },
-  "extraCards": 264,
+  "extraCards": 277,
   "currencies": {
    "usd": {
     "ok": true,
-    "name": "usd-2026-12-24-93eb0956.bin.gz",
-    "cards": 101442,
-    "bytes": 335926,
+    "name": "usd-2026-12-25-357e575b.bin.gz",
+    "cards": 101457,
+    "bytes": 336074,
     "sharedKeys": 0
    },
    "eur": {
     "ok": true,
-    "name": "eur-2026-12-24-1c400bc0.bin.gz",
-    "cards": 102647,
-    "bytes": 335488,
+    "name": "eur-2026-12-25-1735a784.bin.gz",
+    "cards": 102669,
+    "bytes": 334884,
     "sharedKeys": 0
    }
   }
@@ -653,10 +653,12 @@
   "usd-2026-12-22-c6da1199.bin.gz": 6,
   "eur-2026-12-23-53f3c5e8.bin.gz": 2,
   "usd-2026-12-23-a6509fd4.bin.gz": 2,
-  "eur-2026-12-24-1c400bc0.bin.gz": 0,
-  "usd-2026-12-24-93eb0956.bin.gz": 0
+  "eur-2026-12-24-1c400bc0.bin.gz": 1,
+  "usd-2026-12-24-93eb0956.bin.gz": 0,
+  "eur-2026-12-25-1735a784.bin.gz": 0,
+  "usd-2026-12-25-357e575b.bin.gz": 0
  },
  "cardListDownloads": {
-  "cards-93ae3096.bin.gz": 49
+  "cards-93ae3096.bin.gz": 50
  }
 }
