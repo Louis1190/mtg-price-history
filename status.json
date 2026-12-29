@@ -651,14 +651,18 @@
   "usd-2026-12-24-93eb0956.bin.gz": 0,
   "eur-2026-12-25-1735a784.bin.gz": 1,
   "usd-2026-12-25-357e575b.bin.gz": 7,
-  "eur-2026-12-26-5cee722f.bin.gz": 5,
+  "eur-2026-12-26-5cee722f.bin.gz": 6,
   "usd-2026-12-26-38e3c021.bin.gz": 4,
-  "eur-2026-12-27-64abe281.bin.gz": 3,
+  "eur-2026-12-27-64abe281.bin.gz": 4,
   "usd-2026-12-27-c6483162.bin.gz": 5,
-  "eur-2026-12-28-f1f5c933.bin.gz": 0,
-  "usd-2026-12-28-525a6451.bin.gz": 0
+  "eur-2026-12-28-f1f5c933.bin.gz": 3,
+  "usd-2026-12-28-525a6451.bin.gz": 2
  },
  "cardListDownloads": {
-  "cards-93ae3096.bin.gz": 60
+  "cards-93ae3096.bin.gz": 63
+ },
+ "lastSealed": {
+  "asOf": "2026-12-28",
+  "products": 4456
  }
 }
