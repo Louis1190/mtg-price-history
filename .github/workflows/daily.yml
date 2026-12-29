@@ -166,6 +166,16 @@ jobs:
           node scripts/set-sizes.mjs --out work/sets --work work/tmp --report work/sets-report.json
           cp work/sets/sets.json site/sets.json
 
+      # The list of sealed products (site/sealed.json; scripts/lib/sealed.mjs says what it holds), from the same list of sets. A step of its own
+      # whose failure is tolerated, like the set sizes: without the file a reader keeps the one it read last.
+      - name: Sealed products
+        id: sealed
+        if: steps.publish.outputs.go == 'true'
+        continue-on-error: true
+        run: |
+          node scripts/sealed.mjs --out work/sealed --work work/tmp --report work/sealed-report.json
+          cp work/sealed/sealed.json site/sealed.json
+
       # The price summary (scripts/lib/summary.mjs says what it is): what the plugin reads for the 7-day change of every list and deck. The day's
       # files are checked against the state, then put in the `summary` release (their download has no bandwidth limit of its own, unlike the
       # site's), and only then is site/summary.json written: the pointer, which also carries the settings of summary-settings.json that every
@@ -252,6 +262,7 @@ jobs:
           MOVERS_OUTCOME: ${{ steps.movers.outcome }}
           MP_OUTCOME: ${{ steps.mp.outcome }}
           SETS_OUTCOME: ${{ steps.sets.outcome }}
+          SEALED_OUTCOME: ${{ steps.sealed.outcome }}
           SUMMARY_OUTCOME: ${{ steps.summary.outcome }}
           TIDY_OUTCOME: ${{ steps.tidy.outcome }}
         run: |
@@ -289,6 +300,13 @@ jobs:
               s.lastSetSizes = { asOf: m.asOf, sets: m.sets, checksum: m.checksum };
             } else if (process.env.SETS_OUTCOME === "failure") {
               s.lastSetSizes = { ...(s.lastSetSizes ?? {}), failedAt: new Date().toISOString() };
+            }
+            // The sealed products: what the step wrote, or that it failed (the file is then missing from the site, see the step).
+            if (process.env.SEALED_OUTCOME === "success") {
+              const m = JSON.parse(fs.readFileSync("work/sealed-report.json", "utf8"));
+              s.lastSealed = { asOf: m.asOf, products: m.products };
+            } else if (process.env.SEALED_OUTCOME === "failure") {
+              s.lastSealed = { ...(s.lastSealed ?? {}), failedAt: new Date().toISOString() };
             }
             // The price summary: what the step wrote, or that it failed (the pointer is then missing from the site, see the step).
             if (process.env.SUMMARY_OUTCOME === "success") {

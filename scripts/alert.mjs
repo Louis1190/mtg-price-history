@@ -4,7 +4,7 @@
 //
 //   node alert.mjs --report <daily.mjs's report> --status status.json [--today YYYY-MM-DD]
 //
-// The outcomes of the tolerated steps come from the environment (MOVERS_OUTCOME, MP_OUTCOME, SETS_OUTCOME, SUMMARY_OUTCOME, TIDY_OUTCOME).
+// The outcomes of the tolerated steps come from the environment (MOVERS_OUTCOME, MP_OUTCOME, SETS_OUTCOME, SEALED_OUTCOME, SUMMARY_OUTCOME, TIDY_OUTCOME).
 
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { alertsFor } from "./lib/alerts.mjs";
@@ -26,6 +26,7 @@ const outcomes = {
 	movers: process.env.MOVERS_OUTCOME,
 	mp: process.env.MP_OUTCOME,
 	sets: process.env.SETS_OUTCOME,
+	sealed: process.env.SEALED_OUTCOME,
 	summary: process.env.SUMMARY_OUTCOME,
 	tidy: process.env.TIDY_OUTCOME,
 };

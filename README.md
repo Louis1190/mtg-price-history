@@ -24,6 +24,8 @@ movers/<period>-<view>.json   the market movers: the 20 biggest rises and falls 
 sets.json            { "v": 1, "asOf": "2026-11-25", "sets": { "<set code>": [baseSetSize, totalSetSize, "<type>"], ... } }: MTGJSON's size of every
                      paper set (about 800, 20 KB, 5 KB compressed). The base size is only meaningful for core, expansion, masters and
                      draft_innovation sets: MTGJSON's is often wrong for the others.
+sealed.json          { "v": 1, "asOf": "2026-12-28", "sets": { "<set code>": "<name>" }, "products": [[uuid, "<set code>", "<name>", "<kind>", cardKingdomId|0], ...] }:
+                     MTGJSON's sealed products (about 4 500, 470 KB, no price).
 summary.json         the pointer to the price summary (below): { "v": 1, "asOf", "where", "everyDays", "off", "cards", "usd", "eur" }
 status.json          what the last run did (also keeps this repository's scheduled job alive)
 ```

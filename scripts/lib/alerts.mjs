@@ -12,6 +12,7 @@ const STEPS = {
 	movers: "the market movers failed",
 	mp: "the Mana Pool files for phones failed",
 	sets: "the set sizes failed",
+	sealed: "the list of sealed products failed",
 	summary: "the price summary failed (the plugin's 7-day figures disappear after about three days)",
 	tidy: "the tidy of the price summary release failed",
 };
